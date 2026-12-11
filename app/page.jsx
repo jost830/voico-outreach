@@ -11,12 +11,16 @@ export default async function Home() {
     db().from('app_settings').select('test_mode').single(),
   ]);
   const byId = Object.fromEntries((stats || []).map((s) => [s.campaign_id, s]));
+  const sum = (k) => (stats || []).reduce((a, s) => a + Number(s[k] || 0), 0);
+  const totalLeads = sum('leads');
+  const totalQuote = totalLeads ? Math.round((100 * sum('geantwortet')) / totalLeads) : 0;
+  const aktiv = (campaigns || []).filter((c) => c.status === 'active').length;
 
   return (
     <>
       {settings?.test_mode && (
         <div className="banner">
-          <span><b>Testmodus:</b> Es wird nichts wirklich verschickt. Jede Mail landet nur im Protokoll.</span>
+          <span><span className="dot" /><b>Testmodus:</b> Es wird nichts wirklich verschickt. Jede Mail landet nur im Protokoll.</span>
           <form action={runTickNow}>
             <input type="hidden" name="back" value="/" />
             <button className="ghost">Versandlauf jetzt starten</button>
@@ -25,9 +29,16 @@ export default async function Home() {
       )}
 
       <h1>Kampagnen</h1>
+      <div className="kpis">
+        <div className="kpi"><span>Aktive Kampagnen</span><b>{aktiv}</b></div>
+        <div className="kpi"><span>Leads in Kampagnen</span><b>{totalLeads.toLocaleString('de-DE')}</b></div>
+        <div className="kpi"><span>Mails gesendet</span><b>{sum('gesendet').toLocaleString('de-DE')}</b></div>
+        <div className="kpi"><span>Antworten</span><b>{sum('geantwortet')}</b></div>
+        <div className="kpi"><span>Antwortquote</span><b>{totalQuote} %</b></div>
+      </div>
       <form action={createCampaign} className="card row">
         <input type="text" name="name" placeholder="Name der neuen Kampagne" required />
-        <button>Kampagne anlegen</button>
+        <button className="dark">Kampagne anlegen</button>
       </form>
 
       <table>

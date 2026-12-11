@@ -28,14 +28,14 @@ export default async function Kampagne({ params }) {
 
   return (
     <>
-      <p><Link href="/">Zurück zu den Kampagnen</Link></p>
+      <p><Link href="/" className="back">← Zurück zu den Kampagnen</Link></p>
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <h1>{c.name} <span className={`pill ${c.status}`}>{STATUS_LABEL[c.status]}</span></h1>
         <div className="row">
           <form action={setCampaignStatus}>
             <input type="hidden" name="id" value={id} />
             <input type="hidden" name="status" value={c.status === 'active' ? 'paused' : 'active'} />
-            <button>{c.status === 'active' ? 'Pausieren' : 'Starten'}</button>
+            <button className={c.status === 'active' ? 'ghost' : ''}>{c.status === 'active' ? 'Pausieren' : 'Kampagne starten'}</button>
           </form>
           <form action={runTickNow}>
             <input type="hidden" name="back" value={back} />
@@ -44,7 +44,7 @@ export default async function Kampagne({ params }) {
         </div>
       </div>
 
-      <div className="card stats">
+      <div className="stats" style={{ marginBottom: 8 }}>
         <div><b>{s.leads || 0}</b>Leads</div>
         <div><b>{s.gesendet || 0}</b>Mails gesendet</div>
         <div><b>{s.aktiv || 0}</b>laufen noch</div>
@@ -69,8 +69,9 @@ export default async function Kampagne({ params }) {
         <form key={st.id} action={saveStep} className="card">
           <input type="hidden" name="id" value={st.id} />
           <input type="hidden" name="campaign_id" value={id} />
-          <div className="row" style={{ marginBottom: 8 }}>
-            <b>Mail {st.step_number}</b>
+          <div className="step-head">
+            <span className="step-no">{st.step_number}</span>
+            <b>{st.step_number === 1 ? 'Erste Mail' : `Follow-up ${st.step_number - 1}`}</b>
             {st.step_number > 1 ? (
               <label><input type="number" name="delay_days" defaultValue={st.delay_days} min={0} style={{ width: 64 }} /> Tage nach der vorherigen Mail</label>
             ) : (

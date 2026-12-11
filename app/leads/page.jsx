@@ -28,7 +28,7 @@ export default async function Leads() {
       <p className="muted">Adressen hier bekommen nie eine Mail, egal in welcher Kampagne.</p>
       <form action={addSuppression} className="card row">
         <input type="email" name="email" placeholder="adresse@firma.de" required />
-        <button>Sperren</button>
+        <button className="dark">Sperren</button>
       </form>
       <table>
         <thead><tr><th>Adresse</th><th>Grund</th></tr></thead>

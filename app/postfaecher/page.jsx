@@ -18,7 +18,7 @@ export default async function Postfaecher() {
         <input type="email" name="email" placeholder="jost@voico-mail.de" required />
         <input type="text" name="from_name" placeholder="Absendername" required />
         <input type="number" name="daily_limit" defaultValue={30} min={1} max={200} style={{ width: 90 }} />
-        <button>Postfach hinzufügen</button>
+        <button className="dark">Postfach hinzufügen</button>
       </form>
       <table>
         <thead><tr><th>Adresse</th><th>Name</th><th>Letzte 24 Std.</th><th>Tageslimit</th><th>Aktiv</th></tr></thead>
